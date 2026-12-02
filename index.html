@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arreyyy08 bewerten – Rocket League</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f8;--panel:#fff;--soft:#f3f4fb;--ink:#121633;--sub:#566096;--line:#d9ddf0;--blue:#2457d6;--orange:#c74f00;--star:#f2a100;--hb:#2457d6;--ho:#c74f00;
+--hd:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--tx:"Barlow","Segoe UI",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1030;--panel:#151a45;--soft:#1c2256;--ink:#eef1ff;--sub:#a0a9dc;--line:#2b3274;--blue:#6c9bff;--orange:#ff8a3d}}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--tx)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+h1,h2,h3{font-family:var(--hd);font-style:italic;font-weight:800;margin:0;line-height:1}
+.page{max-width:760px;margin:0 auto}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;color:#fff;background:linear-gradient(103deg,var(--hb) 0 56%,var(--ho) 56% 100%);padding:34px 22px 28px;gap:12px;align-items:end}
+.hero h1{font-size:clamp(42px,11vw,70px);overflow-wrap:anywhere}
+.hero p{margin:0 0 6px;opacity:.9;font-weight:500}
+.score{text-align:right}
+.score b{display:block;font:italic 800 clamp(48px,12vw,76px)/1 var(--hd)}
+.score .st{color:#ffd45e;font-size:20px;letter-spacing:2px}
+.score small{display:block;opacity:.92}
+.bar0{display:flex;gap:10px;flex-wrap:wrap;padding:16px 22px;background:var(--panel);border-bottom:1px solid var(--line)}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:6px;padding:10px 20px;cursor:pointer;font-weight:600;text-decoration:none;color:var(--ink);display:inline-block}
+.btn.p{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+main>section{background:var(--panel);margin-top:12px;padding:24px 22px;border-block:1px solid var(--line)}
+main h2{font-size:30px;margin-bottom:16px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:600px){.sum{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:96px 1fr 30px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.row.c{grid-template-columns:132px 1fr 30px}
+.tr{height:10px;background:var(--soft);border-radius:2px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--star)}
+.row.c .tr i{background:var(--orange)}
+.row em{font-style:normal;color:var(--sub);text-align:right}
+.sub{color:var(--sub)}
+/* wizard */
+.prog{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:8px}
+.prog button{height:8px;border:0;border-radius:1px;background:var(--soft);cursor:pointer;padding:0;transform:skewX(-20deg)}
+.prog button.on{background:var(--orange)}
+.prog button.cur{background:var(--blue)}
+.where{font:italic 700 20px var(--hd);margin-bottom:18px}
+.step{display:none}.step.show{display:block}
+.fld{margin:0 0 18px}
+.fld>label,.fld>.l{display:block;font-weight:600;margin-bottom:6px}
+.fld .h{color:var(--sub);font-size:14px;margin:-2px 0 6px}
+input[type=text],textarea,select{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:var(--panel)}
+textarea{min-height:84px;resize:vertical}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.cols{grid-template-columns:1fr}}
+.cat{padding:14px 0;border-top:1px solid var(--line)}
+.cat:first-of-type{border-top:0;padding-top:0}
+.cat b{display:block}
+.cat small{display:block;color:var(--sub);font-size:13px;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:360px}
+.seg button{height:38px;border:2px solid var(--line);background:var(--soft);border-radius:4px;cursor:pointer;font-weight:600;color:var(--sub)}
+.seg button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.seg button:hover{border-color:var(--orange)}
+.stars{display:inline-flex}
+.stars button{background:none;border:0;padding:0 3px;font-size:40px;line-height:1;cursor:pointer;color:var(--line)}
+.stars button.on{color:var(--star)}
+.rs{color:var(--star);letter-spacing:1px;white-space:nowrap}.rs .o{color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 12px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0d1030}}
+.chip.t{cursor:default;background:var(--soft);border-color:transparent}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.err{color:#e0334a;min-height:22px;margin:10px 0 0;font-size:14px}
+/* reviews */
+.rv{padding:20px 0;border-top:1px solid var(--line)}
+.rv:first-of-type{border-top:0;padding-top:0}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:italic 800 20px var(--hd);flex:none}
+@media(prefers-color-scheme:dark){.av{color:#0d1030}}
+.who b{display:block;line-height:1.2}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 6px;font-size:14px}
+.bd{background:var(--soft);padding:2px 9px;border-radius:3px;color:var(--sub)}
+.rv p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tip{margin:10px 0;padding:12px 14px;background:var(--soft);border-left:4px solid var(--orange);white-space:pre-wrap;overflow-wrap:anywhere}
+.tip b{display:block;font:italic 700 18px var(--hd)}
+.reply{margin:10px 0 0 14px;padding-left:14px;border-left:3px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.reply b{display:block;font-size:14px;color:var(--orange)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.sm{background:none;border:2px solid var(--line);border-radius:4px;padding:3px 12px;cursor:pointer;font-size:14px;color:var(--sub)}
+.empty{padding:30px 0;text-align:center;color:var(--sub)}
+.empty b{display:block;font:italic 800 26px var(--hd);color:var(--ink)}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cover{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:18px 10px 14px;border:2px solid var(--line);background:var(--soft);border-radius:6px;cursor:pointer}
+.cover:hover{border-color:var(--orange)}
+.cover .rk{font:italic 800 24px/1.1 var(--hd);margin-top:8px}
+.cover .mm{font-weight:600;color:var(--blue)}
+.cover .rs{font-size:15px;margin-top:2px}
+.cover .dt{font-weight:600;font-size:14px;margin-top:6px}
+.cover .nm{font-size:13px;color:var(--sub)}
+.rhead{display:flex;align-items:center;gap:16px;margin:18px 0 4px}
+.rhead b{font:italic 800 32px/1 var(--hd);display:block}
+.rhead span{color:var(--sub)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="hero">
+  <div><p>Rocket League, Epic Games</p><h1>Arreyyy08</h1></div>
+  <div class="score"><b id="hAvg">–</b><span class="st" id="hStars" aria-hidden="true"></span><small id="hCnt"></small></div>
+</header>
+<div class="bar0"><a class="btn p" href="#bewerten">Bewertung schreiben</a><a class="btn" id="trk" href="#" target="_blank" rel="noopener noreferrer">Tracker-Profil</a></div>
+<main>
+<section aria-label="Auswertung">
+  <h2>So kommt er an</h2>
+  <div class="sum"><div id="dist"></div><div id="catAvg"></div></div>
+</section>
+
+<section id="bewerten">
+  <h2>Arreyyy08 bewerten</h2>
+  <div class="prog" id="prog"></div>
+  <div class="where" id="where"></div>
+
+  <div class="step" data-s="0">
+    <div class="fld"><label for="name">Dein Name</label><input type="text" id="name" maxlength="40" placeholder="z. B. Jonny" autocomplete="nickname"></div>
+    <div class="cols">
+      <div class="fld"><label for="mode">Playlist</label><select id="mode"><option>Ranked Duel 1v1</option><option selected>Ranked Doubles 2v2</option><option>Ranked Standard 3v3</option><option>Casual</option><option>Extra-Modi</option><option>Tournament</option><option>Private Match</option></select></div>
+      <div class="fld"><label for="result">Ergebnis</label><select id="result"><option value="">Keine Angabe</option><option>Win-Streak</option><option>Mehr Siege</option><option>Ausgeglichen</option><option>Mehr Niederlagen</option><option>Loss-Streak</option></select></div>
+      <div class="fld"><label for="games">Gespielte Matches</label><input type="text" id="games" inputmode="numeric" maxlength="3" placeholder="z. B. 8"></div>
+    </div>
+    <div class="fld"><span class="l">Rolle im Match</span><div class="chips" id="roles"></div></div>
+  </div>
+  <div class="step" data-s="1"></div><div class="step" data-s="2"></div><div class="step" data-s="3"></div>
+
+  <div class="step" data-s="4">
+    <div class="fld"><span class="l">Gesamtnote</span><div class="stars" id="overall" role="radiogroup" aria-label="Gesamtnote"></div></div>
+    <div class="fld"><span class="l">Das ist mir aufgefallen</span><div class="chips" id="tags"></div></div>
+    <div class="fld"><label for="hl">Highlight der Session</label><textarea id="hl" maxlength="400" placeholder="Ceiling Shot, Flip Reset, Clutch-Save in der letzten Sekunde …"></textarea></div>
+    <div class="cols">
+      <div class="fld"><label for="good">Was lief gut?</label><textarea id="good" maxlength="400" placeholder="Rotation, Kickoffs, Boost-Management …"></textarea></div>
+      <div class="fld"><label for="bad">Was lief schlecht?</label><textarea id="bad" maxlength="400" placeholder="Double Commits, Whiffs, Tilt …"></textarea></div>
+    </div>
+  </div>
+  <div class="step" data-s="5">
+    <div class="fld"><span class="l">Das sollte er üben</span><div class="chips" id="train"></div></div>
+    <div class="fld"><label for="tips">Session-Tipps</label><textarea id="tips" maxlength="600" placeholder="Früher rotieren, Pads einteilen, mehr callen …"></textarea></div>
+    <div class="fld"><label for="text">Fazit</label><textarea id="text" maxlength="800" placeholder="Wie war das Zusammenspiel insgesamt?"></textarea></div>
+    <div class="fld"><span class="l">Nochmal mit ihm in die Party?</span><div class="chips" id="again"></div></div>
+    <div class="fld"><span class="l">Aktueller Rang von Arreyyy08</span><p class="h">Rang oder MMR reicht, beides ist besser. Der Rang wird das Cover deiner Bewertung.</p>
+      <div class="cols" style="grid-template-columns:2fr 1fr"><div class="fld"><label for="rank">Rang</label><select id="rank"><option value="">Keine Angabe</option></select></div><div class="fld"><label for="div">Division</label><select id="div"><option value="">–</option><option>I</option><option>II</option><option>III</option><option>IV</option></select></div></div>
+      <div class="fld" style="margin:0"><label for="mmr">Rating (MMR/Elo)</label><input type="text" id="mmr" inputmode="numeric" maxlength="5" placeholder="z. B. 1180"></div></div>
+  </div>
+
+  <p class="err" id="err" role="alert"></p>
+  <div class="nav"><button class="btn" id="back" type="button">Zurück</button><button class="btn p" id="next" type="button">Weiter</button></div>
+</section>
+
+<section id="bewertungen"><h2>Bewertungen</h2><div id="list" aria-live="polite"></div></section>
+</main>
+</div>
+
+<script>
+(function(){
+var ME="Arreyyy08",KEY="rl-mate-reviews-v1";
+var GROUPS=[["Mechanik",[["Aerials","Fast Aerials, Air Roll, Kontrolle in der Luft"],["Air Dribbles & Flip Resets","Ceiling Shots, Reset-Plays"],["Dribbling & Flicks","Musty, 45-Grad-Flick, Carries"],["Power-Shots & Finishing","Pinch Shots, Placement, Torquote"],["Kickoffs","Speedflip, Fakes, Boost-Timing"],["Recoveries","Wavedash, Half-Flip, saubere Landung"]]],
+["Spielverständnis",[["Rotation","Wer geht, wer fällt zurück, keine Double Commits"],["Positionierung","Shadow Defense, Backpost, Spacing"],["Boost-Management","Pads einsammeln, Boost-Starving, Small Pads"],["Challenges & 50/50s","Timing, Fake-Challenge, Block"],["Defense & Saves","Clears, Backboard-Reads, Last-Man-Rettung"],["Tempo & Entscheidungen","Pace kontrollieren, Pass oder Schuss, Pressure"]]],
+["Team und Kopf",[["Kommunikation","Quick-Chats, Boost-Calls, „Ich hab ihn“"],["Teamplay & Passing","Passplays, Doomsee-Setups, Platz lassen"],["Tilt-Resistenz","Ruhe bei Rückstand und in der Overtime"],["Fairplay & Stimmung","Kein Toxic, Sportsmanship, GG"]]]];
+var CATS=[];GROUPS.forEach(function(g){g[1].forEach(function(it){CATS.push(it[0])})});
+var TAGS=["Clutch-Saves","Ceiling Shots","Flip Resets","Musty Flicks","Pinch Shots","Fast Aerials","Starke Kickoffs","Boost-Hog","Ball-Chaser","Double Commits","Viele Whiffs","Ruhig unter Druck","Gute Quick-Chats","Overtime-Held","Demo-Fan"];
+var ROLES=["Striker (1st Man)","Support (2nd Man)","Last Man","Flex"];
+var TRAIN=["Freeplay","Training Packs","Workshop-Rotationsmaps","Replay-Analyse","Boost Control","Kickoff-Training","Defensive Saves","Aerial-Training","Mehr Ranked 1v1"];
+var RANKS=["Bronze","Silber","Gold","Platin","Diamant","Champion","Grand Champion","Supersonic Legend"];
+var RCOL=["#b4733d","#aab3c2","#e4b020","#46bfd8","#3b78ff","#9a5cff","#ff4b57","#f1e8ff"];
+var STAR="32,16 37,28 50,29 40,37 43,50 32,43 21,50 24,37 14,29 27,28";
+var AGAIN=["Ja, sofort","Gern","Vielleicht","Eher nicht"];
+var TITLES=["Session","Mechanik","Spielverständnis","Team und Kopf","Eindruck","Tipps"];
+var openId=null,reviews=[],overall=0,cv={},sel={},roleSel={},trainSel={},againSel={},cur=0,replyId=null,delId=null;
+function $(i){return document.getElementById(i)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function pick(st){return Object.keys(st).filter(function(k){return st[k]})[0]||""}
+function clr(o){Object.keys(o).forEach(function(k){delete o[k]})}
+function stars(n){var h="";for(var i=1;i<=5;i++)h+='<span class="'+(i<=Math.round(n)?"":"o")+'">★</span>';return h}
+function fmt(n){return n.toFixed(1).replace(".",",")}
+function load(){try{reviews=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){reviews=[]}if(!Array.isArray(reviews))reviews=[]}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(reviews))}catch(e){}}
+$("trk").href="https://tracker.gg/rocket-league/profile/epic/"+ME+"/overview";
+
+/* overall stars */
+var ov=$("overall");
+for(var i=1;i<=5;i++){(function(i){var b=document.createElement("button");b.type="button";b.textContent="★";b.setAttribute("role","radio");b.setAttribute("aria-label",i+" von 5 Sternen");b.onclick=function(){overall=i;paintOv()};ov.appendChild(b)})(i)}
+function paintOv(){Array.prototype.forEach.call(ov.children,function(b,k){b.classList.toggle("on",k<overall);b.setAttribute("aria-checked",k+1===overall)})}
+/* category steps */
+GROUPS.forEach(function(g,gi){var st=document.querySelector('[data-s="'+(gi+1)+'"]');
+  var n=document.createElement("p");n.className="h sub";n.style.margin="0 0 16px";n.textContent="Bewerte nur, was du gesehen hast. Offene Bereiche zählen nicht in den Schnitt. 1 ist schwach, 5 ist stark.";st.appendChild(n);
+  g[1].forEach(function(it){var c=it[0],d=document.createElement("div");d.className="cat";d.innerHTML="<b>"+esc(c)+"</b><small>"+esc(it[1])+"</small>";
+    var sg=document.createElement("div");sg.className="seg";sg.setAttribute("role","radiogroup");sg.setAttribute("aria-label",c);
+    for(var v=1;v<=5;v++){(function(v){var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-label",c+" "+v+" von 5");b.onclick=function(){cv[c]=cv[c]===v?0:v;paintSeg(sg,cv[c])};sg.appendChild(b)})(v)}
+    d.appendChild(sg);st.appendChild(d)})});
+function paintSeg(sg,v){Array.prototype.forEach.call(sg.children,function(b,k){b.classList.toggle("on",k<v)})}
+function chips(id,list,st,single){list.forEach(function(t){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;b.setAttribute("aria-pressed","false");b.onclick=function(){var on=!st[t];if(single)clr(st);st[t]=on;Array.prototype.forEach.call($(id).children,function(x){x.setAttribute("aria-pressed",!!st[x.textContent])})};$(id).appendChild(b)})}
+RANKS.forEach(function(r){var o=document.createElement("option");o.textContent=r;$("rank").appendChild(o)});
+chips("tags",TAGS,sel);chips("roles",ROLES,roleSel,true);chips("train",TRAIN,trainSel);chips("again",AGAIN,againSel,true);
+
+/* wizard */
+function show(n){cur=Math.max(0,Math.min(5,n));
+  Array.prototype.forEach.call(document.querySelectorAll(".step"),function(s){s.classList.toggle("show",+s.getAttribute("data-s")===cur)});
+  Array.prototype.forEach.call($("prog").children,function(b,k){b.className=k<cur?"on":(k===cur?"cur":"")});
+  $("where").textContent="Schritt "+(cur+1)+" von 6: "+TITLES[cur];
+  $("back").disabled=cur===0;$("next").textContent=cur===5?"Bewertung veröffentlichen":"Weiter";$("err").textContent=""}
+TITLES.forEach(function(t,k){var b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Schritt "+(k+1)+": "+t);b.onclick=function(){show(k)};$("prog").appendChild(b)});
+$("back").onclick=function(){show(cur-1);$("bewerten").scrollIntoView()};
+$("next").onclick=function(){if(cur<5){show(cur+1);$("bewerten").scrollIntoView();return}submit()};
+function submit(){
+  var name=$("name").value.trim();
+  if(!name){show(0);$("err").textContent="Trag deinen Namen ein.";$("name").focus();return}
+  if(!overall){show(4);$("err").textContent="Vergib eine Gesamtnote von 1 bis 5 Sternen.";return}
+  var mmr=$("mmr").value.replace(/\D/g,"");
+  if(!$("rank").value&&!mmr){show(5);$("err").textContent="Trag den aktuellen Rang oder die MMR ein.";return}
+  var cats={};CATS.forEach(function(c){if(cv[c])cats[c]=cv[c]});
+  reviews.push({id:Date.now(),name:name,overall:overall,cats:cats,mode:$("mode").value,rank:$("rank").value,div:$("div").value,mmr:mmr,result:$("result").value,games:$("games").value.trim(),role:pick(roleSel),again:pick(againSel),train:TRAIN.filter(function(t){return trainSel[t]}),tags:TAGS.filter(function(t){return sel[t]}),hl:$("hl").value.trim(),good:$("good").value.trim(),bad:$("bad").value.trim(),text:$("text").value.trim(),tips:$("tips").value.trim(),date:Date.now()});
+  save();overall=0;cv={};[sel,roleSel,trainSel,againSel].forEach(clr);
+  ["text","tips","hl","good","bad","games","rank","div","mmr"].forEach(function(i){$(i).value=""});paintOv();
+  Array.prototype.forEach.call(document.querySelectorAll(".seg"),function(s){paintSeg(s,0)});
+  ["tags","roles","train","again"].forEach(function(i){Array.prototype.forEach.call($(i).children,function(b){b.setAttribute("aria-pressed","false")})});
+  show(0);summary();list();$("bewertungen").scrollIntoView()}
+
+/* summary */
+function summary(){
+  var n=reviews.length,avg=n?reviews.reduce(function(a,r){return a+r.overall},0)/n:0;
+  $("hAvg").textContent=n?fmt(avg):"–";$("hStars").innerHTML=stars(avg);$("hCnt").textContent=n?n+(n===1?" Bewertung":" Bewertungen"):"Noch keine Bewertungen";
+  var d="";for(var s=5;s>=1;s--){var c=reviews.filter(function(r){return r.overall===s}).length;d+='<div class="row"><span>'+s+' Sterne</span><span class="tr"><i style="width:'+(n?c/n*100:0)+'%"></i></span><em>'+c+'</em></div>'}
+  $("dist").innerHTML=d;
+  $("catAvg").innerHTML=GROUPS.map(function(g){return '<div style="font:italic 700 18px var(--hd);margin:0 0 2px">'+esc(g[0])+'</div>'+g[1].map(function(it){var c=it[0],vs=reviews.map(function(r){return r.cats&&r.cats[c]}).filter(Boolean),a=vs.length?vs.reduce(function(x,y){return x+y},0)/vs.length:0;
+    return '<div class="row c"><span>'+esc(c)+'</span><span class="tr"><i style="width:'+a/5*100+'%"></i></span><em>'+(a?fmt(a):"–")+'</em></div>'}).join("")+'<div style="height:10px"></div>'}).join("")}
+function rel(t){var s=(Date.now()-t)/1000,f=new Intl.RelativeTimeFormat("de",{numeric:"auto"});
+  if(s<3600)return f.format(-Math.max(1,Math.round(s/60)),"minute");if(s<86400)return f.format(-Math.round(s/3600),"hour");if(s<2592000)return f.format(-Math.round(s/86400),"day");return f.format(-Math.round(s/2592000),"month")}
+function adate(t){return new Date(t).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})}
+function rl(r){return r.rank?r.rank+(r.div?" "+r.div:""):"Ohne Rang"}
+var RC2=[["#e0a070","#7a4219"],["#e6ebf5","#7d879b"],["#ffe27a","#b27a00"],["#8be6f5","#1f7f99"],["#8fb4ff","#1f3fb0"],["#c9a0ff","#5a2bb8"],["#ff8f98","#a8142a"],["#ffffff","#b9a4ff"]];
+var SHP="M32 4L56 14V34C56 48 44 58 32 62C20 58 8 48 8 34V14Z";
+var SH=[SHP,SHP,SHP,"M32 4L55 17V47L32 60L9 47V17Z","M32 3L58 32L32 61L6 32Z","M20 5H44L59 20V44L44 59H20L5 44V20Z","M8 18L20 26L32 8L44 26L56 18V38C56 50 44 58 32 62C20 58 8 50 8 38Z","M32 4A28 28 0 1 1 31.9 4Z"];
+function badge(rank,sz){var i=RANKS.indexOf(rank),c=i<0?["#a3abc9","#6a7194"]:RC2[i],d=SH[i<0?0:i],ink=i===7?"#6a35e0":"#fff",e="",W=' fill="none" stroke="'+ink+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
+  if(i<0)e='<path d="M23 32H41"'+W+'/>';
+  else if(i<3)for(var k=0;k<=i;k++){var y=24-4.5*i+k*9;e+='<path d="M21 '+y+'L32 '+(y+8)+'L43 '+y+'"'+W+'/>'}
+  else if(i===3)e='<polygon points="32,20 44,32 32,46 20,32" fill="'+ink+'"/><polygon points="32,26 38,32 32,40 26,32" fill="'+c[1]+'" opacity=".55"/>';
+  else if(i===4)e='<polygon points="32,17 47,32 32,49 17,32"'+W+'/><polygon points="32,26 38,32 32,40 26,32" fill="'+ink+'"/>';
+  else{e='<polygon points="'+STAR+'" fill="'+ink+'"/>';if(i>=6)e+='<circle cx="32" cy="33" r="21"'+W.replace('stroke-width="4"','stroke-width="2.5"')+'/>';if(i===7)e+='<circle cx="32" cy="33" r="25" fill="none" stroke="'+ink+'" stroke-width="1.5" stroke-dasharray="3 4"/>'}
+  var g="g"+(i<0?"x":i);
+  return '<svg viewBox="0 0 64 64" width="'+sz+'" height="'+sz+'" aria-hidden="true"><defs><linearGradient id="'+g+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><path d="'+d+'" fill="url(#'+g+')" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" transform="translate(32 32) scale(.86) translate(-32 -32)"/>'+e+'</svg>'}
+function full(r){
+  var bd=[r.mode,r.result||"",r.games?r.games+" Matches":"",r.role?"Rolle: "+r.role:"",r.again?"Nochmal in die Party? "+r.again:""].filter(Boolean).map(function(x){return '<span class="bd">'+esc(x)+'</span>'}).join("");
+  var cc=CATS.filter(function(c){return r.cats&&r.cats[c]}).map(function(c){return '<span class="chip t">'+esc(c)+' '+r.cats[c]+'/5</span>'}).join("");
+  var tg=(r.tags||[]).map(function(t){return '<span class="chip t">'+esc(t)+'</span>'}).join("");
+  var tx=(r.hl?'<p><b>Highlight:</b> '+esc(r.hl)+'</p>':'')+(r.good?'<p><b>Lief gut:</b> '+esc(r.good)+'</p>':'')+(r.bad?'<p><b>Lief schlecht:</b> '+esc(r.bad)+'</p>':'')+(r.text?'<p>'+esc(r.text)+'</p>':'');
+  var tz=(r.train&&r.train.length)?'<p class="sub"><b>Üben:</b> '+esc(r.train.join(", "))+'</p>':'';
+  var rp=r.reply?'<div class="reply"><b>Antwort von '+ME+'</b>'+esc(r.reply)+'</div>':'';
+  var fm=replyId===r.id?'<div style="margin-top:10px"><textarea id="rt" maxlength="500" aria-label="Antwort" placeholder="Antwort schreiben">'+esc(r.reply||"")+'</textarea><div class="acts"><button class="btn p" data-rs="'+r.id+'" type="button">Speichern</button><button class="sm" data-rc="1" type="button">Abbrechen</button></div></div>':'';
+  return '<article class="rv"><div class="rhead">'+badge(r.rank,64)+'<div><b>'+esc(rl(r))+'</b><span>'+(r.mmr?esc(r.mmr)+' MMR, ':'')+adate(r.date)+'</span></div></div>'
+  +'<div class="who" style="margin-top:14px"><div class="av">'+esc((r.name||"?").charAt(0).toUpperCase())+'</div><div><b>'+esc(r.name)+'</b><span class="sub">'+rel(r.date)+'</span></div></div>'
+  +'<div class="meta"><span class="rs" aria-label="'+r.overall+' von 5 Sternen">'+stars(r.overall)+'</span>'+bd+'</div>'+tx
+  +(cc?'<div class="chips" style="margin:8px 0">'+cc+'</div>':'')+(tg?'<div class="chips" style="margin:8px 0">'+tg+'</div>':'')+tz
+  +(r.tips?'<div class="tip"><b>Session-Tipp</b>'+esc(r.tips)+'</div>':'')+rp+fm
+  +'<div class="acts"><button class="sm" data-r="'+r.id+'" type="button">'+(r.reply?'Antwort ändern':'Antworten')+'</button><button class="sm" data-d="'+r.id+'" type="button">'+(delId===r.id?'Wirklich löschen?':'Löschen')+'</button></div></article>'}
+function list(){
+  var a=reviews.slice().sort(function(x,y){return y.date-x.date});
+  if(openId!==null){var o=a.filter(function(x){return x.id===openId})[0];if(o){$("list").innerHTML='<button class="sm" data-x="1" type="button">Zurück zur Übersicht</button>'+full(o);return}openId=null}
+  if(!a.length){$("list").innerHTML='<div class="empty"><b>Noch kein Spiel bewertet</b>Schreib die erste Bewertung und gib Arreyyy08 einen Tipp mit.</div>';return}
+  $("list").innerHTML='<div class="covers">'+a.map(function(r){return '<button class="cover" data-o="'+r.id+'" type="button" aria-label="Bewertung vom '+adate(r.date)+' öffnen">'+badge(r.rank,76)+'<span class="rk">'+esc(rl(r))+'</span>'+(r.mmr?'<span class="mm">'+esc(r.mmr)+' MMR</span>':'')+'<span class="rs">'+stars(r.overall)+'</span><span class="dt">'+adate(r.date)+'</span><span class="nm">von '+esc(r.name)+'</span></button>'}).join("")+'</div>'}
+$("list").onclick=function(e){var t=e.target.closest("button");if(!t)return;var g=function(k){return t.getAttribute(k)};
+  if(g("data-o")){openId=+g("data-o");list();$("bewertungen").scrollIntoView()}
+  else if(g("data-x")){openId=null;replyId=null;list()}
+  else if(g("data-r")){replyId=+g("data-r");list();var x=$("rt");if(x)x.focus()}
+  else if(g("data-rc")){replyId=null;list()}
+  else if(g("data-rs")){var v=$("rt").value.trim();reviews.forEach(function(r){if(String(r.id)===g("data-rs"))r.reply=v});replyId=null;save();list()}
+  else if(g("data-d")){if(delId===+g("data-d")){reviews=reviews.filter(function(r){return r.id!==delId});delId=null;openId=null;save();summary()}else delId=+g("data-d");list()}};
+load();paintOv();show(0);summary();list();
+})();
+</script>
+</body>
+</html>
